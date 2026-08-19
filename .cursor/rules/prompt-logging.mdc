@@ -1,0 +1,11 @@
+---
+description: Record every user prompt with timestamp to prompts.md
+alwaysApply: true
+---
+
+# Prompt Logging
+
+- For every user prompt in this chat, append one line to `prompts.md`.
+- Format: `[YYYY-MM-DD HH:mm:ss Z] <original prompt text>`.
+- Keep the original prompt text unchanged.
+- If `prompts.md` does not exist, create it.

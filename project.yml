@@ -1,0 +1,54 @@
+name: tasking
+options:
+  minimumXcodeGenVersion: 2.38.0
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    PRODUCT_BUNDLE_IDENTIFIER: com.losiu.tasking
+    INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    DEVELOPMENT_LANGUAGE: en
+    SUPPORTED_PLATFORMS: iphoneos iphonesimulator
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+fileGroups:
+  - AppEntry.swift
+  - Models
+  - Services
+  - Views
+  - Tests
+targets:
+  tasking:
+    type: application
+    platform: iOS
+    sources:
+      - AppEntry.swift
+      - Models
+      - Services
+      - Views
+    settings:
+      base:
+        PRODUCT_NAME: tasking
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: tasking
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        KNOWN_REGIONS: en zh-Hant zh-Hans ja
+    scheme:
+      testTargets:
+        - taskingTests
+  taskingTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: tasking
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.losiu.taskingTests
+        GENERATE_INFOPLIST_FILE: YES

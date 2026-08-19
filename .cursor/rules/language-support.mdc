@@ -1,0 +1,11 @@
+---
+description: Require multilingual support baseline and extensibility
+alwaysApply: true
+---
+
+# Language Support
+
+- The app must support at least: English, Traditional Chinese, Simplified Chinese, and Japanese.
+- Implement i18n in a way that allows adding more languages later with low friction.
+- Do not hard-code user-facing strings in source files.
+- When adding new features, include localized keys for all required baseline languages.

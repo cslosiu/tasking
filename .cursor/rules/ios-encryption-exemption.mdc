@@ -1,0 +1,11 @@
+---
+description: Require App Store encryption exemption configuration for iOS submission
+alwaysApply: true
+---
+
+# iOS Encryption Exemption
+
+- Ensure project configuration includes App Store encryption exemption setting.
+- Prefer setting `ITSAppUsesNonExemptEncryption` in `Info.plist` when applicable.
+- Keep the encryption setting aligned with the app's actual cryptography usage.
+- Before release changes, re-check submission-related plist settings.

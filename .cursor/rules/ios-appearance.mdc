@@ -1,0 +1,11 @@
+---
+description: Enforce iOS light and dark appearance support by device setting
+alwaysApply: true
+---
+
+# iOS Appearance Support
+
+- iOS app UI must support both Light Mode and Dark Mode.
+- Appearance must follow the device system setting by default.
+- Avoid hard-coded colors; use dynamic system colors or theme tokens.
+- When changing UI, verify readability and contrast in both modes.
