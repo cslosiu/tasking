@@ -77,8 +77,14 @@ struct TaskDetailView: View {
             }
 
             Section("Actions") {
-                if canShowStart {
-                    Button("Start Task") { startTask() }
+                if canShowStartSection {
+                    if unmetPrerequisites.isEmpty {
+                        Button("Start Task") { startTask() }
+                    } else {
+                        Text(startBlockedMessage)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 if canShowComplete {
                     Button("Complete Task") { completeTask() }
@@ -146,8 +152,17 @@ struct TaskDetailView: View {
         )
     }
 
-    private var canShowStart: Bool {
+    private var canShowStartSection: Bool {
         task.status == .new || task.status == .blocked
+    }
+
+    private var unmetPrerequisites: [TaskItem] {
+        TaskStateService().unmetPrerequisites(for: task)
+    }
+
+    private var startBlockedMessage: String {
+        let titles = unmetPrerequisites.map(\.title).joined(separator: ", ")
+        return "Cannot start until these tasks are completed: \(titles)"
     }
 
     private var canShowComplete: Bool {

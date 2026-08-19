@@ -23,3 +23,7 @@
 [2026-08-20 02:19:43 +0800] update: - after creating the sample tasks, you should recalculate the status for them so that the 'blocked' could be seen. now all are 'new'. - the diagram should allow user drag the blocks to rearrange them for better view. you should keep the links - try draw the link as arrow (with pointer. e.g. --> ) not just a line.
 
 [2026-08-20 02:28:25 +0800] 1. generate an app icon of 1024 * 1024, white background and should present the idea of this app, and create the assets structure if necessary and make it as the app icon. 2. and init a git and commit all changes; you write the comments. 3. then create a remote origin at github.com with same name of this directory 'tasking' and push the repo.
+
+[2026-08-20 02:48:27 +0800] in task detail: - if a task can't start due to some prerequesite not done, don't display start button, instead show a message saying this reason at the start button's place.
+
+[2026-08-20 02:55:00 +0800] commit all and push; you write comments.
