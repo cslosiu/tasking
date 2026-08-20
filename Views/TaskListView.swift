@@ -11,6 +11,7 @@ struct TaskListView: View {
     @State private var sort: TaskSort = .createdDate
     @State private var showingCreateTask = false
     @State private var showingDependencyGraph = false
+    @State private var showingProjectDetails = false
     @State private var taskToDelete: TaskItem?
     @State private var showingDeleteAlert = false
 
@@ -75,23 +76,44 @@ struct TaskListView: View {
 
     var body: some View {
         List {
-            ForEach(displayedTasks) { task in
-                NavigationLink {
-                    TaskDetailView(task: task)
+            Section("Project") {
+                projectSummary
+                Button {
+                    showingProjectDetails = true
                 } label: {
-                    HStack(alignment: .top) {
+                    Label("Edit Project Details", systemImage: "building.2")
+                }
+            }
+
+            Section("Tasks") {
+                ForEach(displayedTasks) { task in
+                    NavigationLink {
+                        TaskDetailView(task: task)
+                    } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(task.title)
                             subtitleView(for: task)
+                            if !task.assignees.isEmpty {
+                                Text(task.assignees.joined(separator: ", "))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
-                        Spacer()
                     }
                 }
+                .onDelete(perform: requestDeleteTasks)
             }
-            .onDelete(perform: requestDeleteTasks)
         }
         .navigationTitle(project.name)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showingProjectDetails = true
+                } label: {
+                    Image(systemName: "info.circle")
+                }
+                .accessibilityLabel("Project Details")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showingCreateTask = true
@@ -126,6 +148,11 @@ struct TaskListView: View {
                         } label: {
                             Label("View Task Dependency", systemImage: "point.3.connected.trianglepath.dotted")
                         }
+                        Button {
+                            showingProjectDetails = true
+                        } label: {
+                            Label("Project Details", systemImage: "building.2")
+                        }
                     }
 
                     if tasks.isEmpty {
@@ -151,6 +178,16 @@ struct TaskListView: View {
         .sheet(isPresented: $showingDependencyGraph) {
             TaskDependencyGraphView(tasks: tasks)
         }
+        .sheet(isPresented: $showingProjectDetails) {
+            NavigationStack {
+                ProjectDetailView(project: project)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { showingProjectDetails = false }
+                        }
+                    }
+            }
+        }
         .alert("Delete this task?", isPresented: $showingDeleteAlert) {
             Button("Cancel", role: .cancel) {
                 taskToDelete = nil
@@ -168,6 +205,51 @@ struct TaskListView: View {
 
     private var displayedTasks: [TaskItem] {
         sortTasks(filteredTasks)
+    }
+
+    @ViewBuilder
+    private var projectSummary: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if !project.clientName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                labeledRow(title: "Client", value: project.clientName)
+            }
+            if let dueDate = project.dueDate {
+                labeledRow(
+                    title: "Due",
+                    value: dueDate.formatted(date: .abbreviated, time: .omitted)
+                )
+            }
+            if !project.staff.isEmpty {
+                labeledRow(title: "Staff", value: project.staff.joined(separator: ", "))
+            }
+            if let nextMilestone = project.orderedMilestones.first {
+                labeledRow(
+                    title: "Next milestone",
+                    value: "\(nextMilestone.name) · \(nextMilestone.date.formatted(date: .abbreviated, time: .omitted))"
+                )
+            }
+            if let remarks = project.remarks, !remarks.isEmpty {
+                labeledRow(title: "Remarks", value: remarks)
+            }
+            if project.clientName.isEmpty,
+               project.dueDate == nil,
+               project.staff.isEmpty,
+               project.milestones.isEmpty,
+               (project.remarks ?? "").isEmpty {
+                Text("No project details yet")
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func labeledRow(title: String, value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(.subheadline)
+        }
     }
 
     private var filteredTasks: [TaskItem] {
@@ -264,6 +346,7 @@ private struct CreateTaskView: View {
     @State private var priority = 0
     @State private var hasDueDate = false
     @State private var dueDate = Date.now
+    @State private var selectedAssignees: Set<String> = []
 
     var body: some View {
         Form {
@@ -285,6 +368,33 @@ private struct CreateTaskView: View {
                 Toggle("Has Due Date", isOn: $hasDueDate)
                 if hasDueDate {
                     DatePicker("Due Date", selection: $dueDate, displayedComponents: [.date])
+                }
+            }
+
+            Section("Assignees") {
+                if project.staff.isEmpty {
+                    Text("Add staff members in Project Details first.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(project.staff, id: \.self) { member in
+                        Button {
+                            if selectedAssignees.contains(member) {
+                                selectedAssignees.remove(member)
+                            } else {
+                                selectedAssignees.insert(member)
+                            }
+                        } label: {
+                            HStack {
+                                Text(member)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if selectedAssignees.contains(member) {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(.tint)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -309,7 +419,8 @@ private struct CreateTaskView: View {
             notes: notes.isEmpty ? nil : notes,
             status: .new,
             priority: priority,
-            dueDate: hasDueDate ? dueDate : nil
+            dueDate: hasDueDate ? dueDate : nil,
+            assignees: project.staff.filter { selectedAssignees.contains($0) }
         )
         modelContext.insert(task)
         dismiss()

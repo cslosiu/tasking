@@ -60,6 +60,29 @@ struct TaskDetailView: View {
                 .disabled(true)
             }
 
+            Section("Assignees") {
+                if task.project.staff.isEmpty {
+                    Text("Add staff members in Project Details first.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(task.project.staff, id: \.self) { member in
+                        Button {
+                            task.toggleAssignee(member)
+                        } label: {
+                            HStack {
+                                Text(member)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if task.assignees.contains(member) {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(.tint)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Section("Prerequisites") {
                 if prerequisites.isEmpty {
                     Text("No prerequisites")

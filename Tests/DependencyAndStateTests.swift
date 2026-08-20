@@ -7,7 +7,7 @@ final class DependencyAndStateTests: XCTestCase {
     private var context: ModelContext!
 
     override func setUpWithError() throws {
-        let schema = Schema([Project.self, TaskItem.self, TaskDependency.self])
+        let schema = Schema([Project.self, TaskItem.self, TaskDependency.self, Milestone.self])
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         container = try ModelContainer(for: schema, configurations: [configuration])
         context = ModelContext(container)
@@ -95,5 +95,20 @@ final class DependencyAndStateTests: XCTestCase {
         XCTAssertFalse(service.canStart(taskH))
         taskL.status = .done
         XCTAssertTrue(service.canStart(taskH))
+    }
+
+    func testMilestoneCannotExceedProjectDueDate() throws {
+        let project = Project(name: "P1")
+        context.insert(project)
+        project.applyDueDate(Calendar.current.startOfDay(for: .now))
+
+        let later = Calendar.current.date(byAdding: .day, value: 5, to: .now) ?? .now
+        let milestone = project.addMilestone(name: "Kickoff", date: later)
+        context.insert(milestone)
+
+        XCTAssertEqual(
+            Calendar.current.startOfDay(for: milestone.date),
+            Calendar.current.startOfDay(for: project.dueDate!)
+        )
     }
 }

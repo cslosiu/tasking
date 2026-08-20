@@ -27,3 +27,11 @@
 [2026-08-20 02:48:27 +0800] in task detail: - if a task can't start due to some prerequesite not done, don't display start button, instead show a message saying this reason at the start button's place.
 
 [2026-08-20 02:55:00 +0800] commit all and push; you write comments.
+
+[2026-08-21 00:53:28 +0800] now add some properties for the model Project: - client: name, remarks (multi line) - staff: a list of [person names] , later can assign persons to tasks. - due date: (date only) - milestones: a list of [date, name] when display always order by date; boundary check: must not exceed due date if it is set. - remarks (multi line) for task model: - add list of responsible person to accept the staff member from project as assignee
+
+[2026-08-21 00:55:35 +0800] provide UI for the new properties in project/task.
+
+[2026-08-21 01:02:38 +0800] 1. when create project, nothing created?
+
+[2026-08-21 01:13:37 +0800] commit changes and push

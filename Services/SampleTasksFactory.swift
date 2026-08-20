@@ -10,13 +10,28 @@ enum SampleTasksFactory {
             calendar.date(byAdding: .day, value: days, to: today) ?? today
         }
 
+        let staff = ["Alex Chen", "Mina Park", "Jordan Lee"]
+        project.clientName = "Northwind Trading Co."
+        project.clientRemarks = "Tokyo office visit for Q3 partnership review."
+        project.staff = staff
+        project.remarks = "Overseas business trip sample project with interdependent travel tasks."
+        project.applyDueDate(dayOffset(30))
+
+        let milestoneKickoff = project.addMilestone(name: "Travel booking locked", date: dayOffset(8))
+        let milestoneMeetings = project.addMilestone(name: "Client meetings start", date: dayOffset(24))
+        let milestoneClose = project.addMilestone(name: "Trip closed", date: dayOffset(30))
+        context.insert(milestoneKickoff)
+        context.insert(milestoneMeetings)
+        context.insert(milestoneClose)
+
         let confirmDates = makeTask(
             project: project,
             title: "Confirm trip dates",
             notes: "Align travel window with the host office and internal stakeholders.",
             priority: 2,
             dueDate: dayOffset(2),
-            createdAt: dayOffset(-7)
+            createdAt: dayOffset(-7),
+            assignees: ["Alex Chen"]
         )
         let bookFlights = makeTask(
             project: project,
@@ -24,7 +39,8 @@ enum SampleTasksFactory {
             notes: "Reserve round-trip tickets to Tokyo with flexible change policy.",
             priority: 3,
             dueDate: dayOffset(5),
-            createdAt: dayOffset(-6)
+            createdAt: dayOffset(-6),
+            assignees: ["Mina Park"]
         )
         let applyVisa = makeTask(
             project: project,
@@ -32,7 +48,8 @@ enum SampleTasksFactory {
             notes: "Submit visa application using confirmed flight itinerary.",
             priority: 3,
             dueDate: dayOffset(10),
-            createdAt: dayOffset(-5)
+            createdAt: dayOffset(-5),
+            assignees: ["Mina Park", "Jordan Lee"]
         )
         let bookHotel = makeTask(
             project: project,
@@ -40,7 +57,8 @@ enum SampleTasksFactory {
             notes: "Stay near client office; include breakfast and late checkout.",
             priority: 2,
             dueDate: dayOffset(8),
-            createdAt: dayOffset(-5)
+            createdAt: dayOffset(-5),
+            assignees: ["Mina Park"]
         )
         let prepareDeck = makeTask(
             project: project,
@@ -48,7 +66,8 @@ enum SampleTasksFactory {
             notes: "Finalize Q3 roadmap slides and demo script.",
             priority: 2,
             dueDate: dayOffset(12),
-            createdAt: dayOffset(-4)
+            createdAt: dayOffset(-4),
+            assignees: ["Alex Chen", "Jordan Lee"]
         )
         let scheduleMeetings = makeTask(
             project: project,
@@ -56,7 +75,8 @@ enum SampleTasksFactory {
             notes: "Coordinate with local partner for 3 onsite sessions.",
             priority: 3,
             dueDate: dayOffset(14),
-            createdAt: dayOffset(-3)
+            createdAt: dayOffset(-3),
+            assignees: ["Alex Chen"]
         )
         let orderCards = makeTask(
             project: project,
@@ -64,7 +84,8 @@ enum SampleTasksFactory {
             notes: "Print bilingual cards for client meetings.",
             priority: 1,
             dueDate: dayOffset(9),
-            createdAt: dayOffset(-3)
+            createdAt: dayOffset(-3),
+            assignees: ["Jordan Lee"]
         )
         let exchangeCurrency = makeTask(
             project: project,
@@ -72,7 +93,8 @@ enum SampleTasksFactory {
             notes: "Prepare JPY cash for transport and incidentals.",
             priority: 1,
             dueDate: dayOffset(18),
-            createdAt: dayOffset(-2)
+            createdAt: dayOffset(-2),
+            assignees: ["Jordan Lee"]
         )
         let packLuggage = makeTask(
             project: project,
@@ -80,7 +102,8 @@ enum SampleTasksFactory {
             notes: "Include adapters, meeting outfits, and printed handouts.",
             priority: 2,
             dueDate: dayOffset(20),
-            createdAt: dayOffset(-1)
+            createdAt: dayOffset(-1),
+            assignees: ["Alex Chen", "Mina Park"]
         )
         let airportTransfer = makeTask(
             project: project,
@@ -88,7 +111,8 @@ enum SampleTasksFactory {
             notes: "Book car service from Narita to hotel.",
             priority: 2,
             dueDate: dayOffset(21),
-            createdAt: dayOffset(-1)
+            createdAt: dayOffset(-1),
+            assignees: ["Mina Park"]
         )
         let attendMeetings = makeTask(
             project: project,
@@ -96,7 +120,8 @@ enum SampleTasksFactory {
             notes: "Execute onsite agenda and capture action items.",
             priority: 3,
             dueDate: dayOffset(24),
-            createdAt: dayOffset(0)
+            createdAt: dayOffset(0),
+            assignees: ["Alex Chen", "Mina Park", "Jordan Lee"]
         )
         let submitExpenses = makeTask(
             project: project,
@@ -104,7 +129,8 @@ enum SampleTasksFactory {
             notes: "Upload receipts and trip summary within policy deadline.",
             priority: 2,
             dueDate: dayOffset(30),
-            createdAt: dayOffset(0)
+            createdAt: dayOffset(0),
+            assignees: ["Jordan Lee"]
         )
 
         let allTasks = [
@@ -145,7 +171,8 @@ enum SampleTasksFactory {
         notes: String,
         priority: Int,
         dueDate: Date,
-        createdAt: Date
+        createdAt: Date,
+        assignees: [String] = []
     ) -> TaskItem {
         TaskItem(
             project: project,
@@ -154,7 +181,8 @@ enum SampleTasksFactory {
             status: .new,
             priority: priority,
             dueDate: dueDate,
-            createdAt: createdAt
+            createdAt: createdAt,
+            assignees: assignees
         )
     }
 }
