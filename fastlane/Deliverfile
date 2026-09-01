@@ -1,0 +1,2 @@
+app_identifier("com.losiu.tasking")
+metadata_path("./fastlane/metadata")

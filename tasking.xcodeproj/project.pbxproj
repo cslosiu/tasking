@@ -14,6 +14,7 @@
 		5934C9CE97FF3A7AD3E6AC7B /* Project.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D162C73673F34DCDADF568 /* Project.swift */; };
 		6A1B2C3D4E5F60718293A01 /* Milestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1B2C3D4E5F60718293A00 /* Milestone.swift */; };
 		6B2C3D4E5F60718293A012 /* ProjectDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2C3D4E5F60718293A011 /* ProjectDetailView.swift */; };
+		6C3D4E5F60718293A013 /* AdaptivePresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3D4E5F60718293A012 /* AdaptivePresentation.swift */; };
 		87FA33E462225E3F5C1E56E1 /* ProjectListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9C39905DB6EC66882DE63A /* ProjectListView.swift */; };
 		A1AD2E55A843E8B502B432A0 /* DependencyEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45BB0825994D4DDA52A5211C /* DependencyEditorView.swift */; };
 		A4A51B53239924D3E6311187 /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42D481A437F6B0DF135A47E /* AppEntry.swift */; };
@@ -42,6 +43,7 @@
 		45BB0825994D4DDA52A5211C /* DependencyEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyEditorView.swift; sourceTree = "<group>"; };
 		61D162C73673F34DCDADF568 /* Project.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Project.swift; sourceTree = "<group>"; };
 		5A1B2C3D4E5F60718293A00 /* Milestone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Milestone.swift; sourceTree = "<group>"; };
+		5C3D4E5F60718293A012 /* AdaptivePresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptivePresentation.swift; sourceTree = "<group>"; };
 		5B2C3D4E5F60718293A011 /* ProjectDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectDetailView.swift; sourceTree = "<group>"; };
 		6874F1D43141004332FDF7A0 /* DependencyValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyValidator.swift; sourceTree = "<group>"; };
 		746BB07AB028E555B89964B8 /* DependencyAndStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DependencyAndStateTests.swift; sourceTree = "<group>"; };
@@ -112,6 +114,7 @@
 		90FBF02902927144FAAFE1C3 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				5C3D4E5F60718293A012 /* AdaptivePresentation.swift */,
 				45BB0825994D4DDA52A5211C /* DependencyEditorView.swift */,
 				5B2C3D4E5F60718293A011 /* ProjectDetailView.swift */,
 				EC9C39905DB6EC66882DE63A /* ProjectListView.swift */,
@@ -206,6 +209,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A4A51B53239924D3E6311187 /* AppEntry.swift in Sources */,
+				6C3D4E5F60718293A013 /* AdaptivePresentation.swift in Sources */,
 				A1AD2E55A843E8B502B432A0 /* DependencyEditorView.swift in Sources */,
 				1CF78B241C27C81C34F559B3 /* DependencyValidator.swift in Sources */,
 				5934C9CE97FF3A7AD3E6AC7B /* Project.swift in Sources */,

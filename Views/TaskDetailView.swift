@@ -130,7 +130,7 @@ struct TaskDetailView: View {
             hasDueDate = task.dueDate != nil
             task.priority = min(max(task.priority, 0), 3)
         }
-        .sheet(isPresented: $showingDependencyEditor) {
+        .adaptiveSheet(isPresented: $showingDependencyEditor) {
             NavigationStack {
                 DependencyEditorView(task: task)
             }

@@ -170,15 +170,15 @@ struct TaskListView: View {
                 .accessibilityLabel("Menu")
             }
         }
-        .sheet(isPresented: $showingCreateTask) {
+        .adaptiveSheet(isPresented: $showingCreateTask) {
             NavigationStack {
                 CreateTaskView(project: project)
             }
         }
-        .sheet(isPresented: $showingDependencyGraph) {
+        .adaptiveSheet(isPresented: $showingDependencyGraph) {
             TaskDependencyGraphView(tasks: tasks)
         }
-        .sheet(isPresented: $showingProjectDetails) {
+        .adaptiveSheet(isPresented: $showingProjectDetails) {
             NavigationStack {
                 ProjectDetailView(project: project)
                     .toolbar {

@@ -1,0 +1,6 @@
+Initial release:
+• Project and task management with dependencies
+• Blocked-state rules when prerequisites are incomplete
+• Dependency graph view
+• Client, staff, milestones, and assignees
+• Light and Dark appearance support

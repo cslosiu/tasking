@@ -1,0 +1,9 @@
+This is a local-first task manager. No login is required.
+
+To explore dependencies quickly:
+1. Create a project
+2. Open the menu (⋯) → "Create Sample Tasks"
+3. Open "View Task Dependency" to see the graph
+4. Try starting a blocked task to see prerequisite messaging
+
+No special hardware or account is needed.

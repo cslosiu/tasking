@@ -35,3 +35,8 @@
 [2026-08-21 01:02:38 +0800] 1. when create project, nothing created?
 
 [2026-08-21 01:13:37 +0800] commit changes and push
+
+[2026-09-02 00:52:26 +0800] check all edit views / diagram views, if it is on big screens (e.g. iPad), use a bigger view (full screen) rather than the current small floating view.
+[2026-09-02 01:01:00 +0800] do it. i only have english for this app.
+[2026-09-02 01:06:00 +0800] run the program. the api is set already. go go go !
+[2026-09-02 01:14:00 +0800] commit changes and push.

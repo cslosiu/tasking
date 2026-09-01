@@ -38,7 +38,7 @@ struct ProjectListView: View {
                     .accessibilityLabel("Add Project")
                 }
             }
-            .sheet(isPresented: $showingCreateProject) {
+            .adaptiveSheet(isPresented: $showingCreateProject) {
                 NavigationStack {
                     CreateProjectView()
                 }

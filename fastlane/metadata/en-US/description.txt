@@ -1,0 +1,18 @@
+tasking is a focused project and task manager built around dependencies.
+
+Organize work into projects, break them into tasks, and define what must be completed first. If Task B depends on Task A, Task B cannot start until Task A is done. The app prevents circular dependencies, so your workflow stays valid.
+
+KEY FEATURES
+• Projects with client info, staff, milestones, due dates, and notes
+• Task status workflow: New → In Progress → Done (with Blocked when prerequisites are incomplete)
+• Multiple prerequisites per task
+• Priority levels and due dates
+• Assign tasks to project staff
+• Filter and sort tasks (available, blocked, due date, priority)
+• Visual dependency graph with draggable layout
+• Sample project to explore a realistic overseas business trip workflow
+
+Built for individuals and small teams who need more than a simple checklist—without the complexity of enterprise project software.
+
+Privacy Policy: https://losiu.com/ios/privacy
+Support: https://losiu.com/ios/support

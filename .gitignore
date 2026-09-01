@@ -10,3 +10,5 @@ build/
 *.perspectivev3
 *.hmap
 *.ipa
+AuthKey_*.p8
+*.p8
